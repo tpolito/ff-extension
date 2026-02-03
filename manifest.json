@@ -1,0 +1,32 @@
+{
+  "manifest_version": 2,
+  "name": "FF Extension Scaffold",
+  "version": "0.1.0",
+  "description": "A simple Firefox extension scaffold with a command shortcut.",
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "permissions": ["storage", "tabs"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-custom-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Open the custom extension page"
+    },
+    "add-custom-link": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "Save the current tab"
+    }
+  }
+}

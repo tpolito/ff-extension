@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quick Links</title>
+    <link rel="stylesheet" href="custom.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <!-- <p class="page__eyebrow">Quick Access</p> -->
+          <h1 class="page__title">Links</h1>
+        </div>
+        <div class="page__actions">
+          <button class="page__button" id="open-dialog">Add manually</button>
+          <div class="page__hint">
+            Press <span class="page__key">Alt</span> +
+            <span class="page__key">Shift</span> +
+            <span class="page__key">A</span> to save tab
+          </div>
+        </div>
+      </header>
+      <section class="links" id="links"></section>
+      <p class="page__empty" id="empty-state" hidden>
+        No links yet. Use the add shortcut to save one.
+      </p>
+      <dialog class="dialog" id="add-dialog">
+        <form class="dialog__form" id="link-form" method="dialog">
+          <header class="dialog__header">
+            <p class="dialog__eyebrow">Manual Entry</p>
+            <h2 class="dialog__title" id="dialog-title">Add a Link</h2>
+          </header>
+          <input type="hidden" name="index" />
+          <label class="dialog__field">
+            <span>Name (optional)</span>
+            <input type="text" name="name" autocomplete="off" />
+          </label>
+          <label class="dialog__field">
+            <span>URL</span>
+            <input type="url" name="url" autocomplete="off" required />
+          </label>
+          <label class="dialog__field">
+            <span>Hotkey (a-z)</span>
+            <input type="text" name="hotkey" maxlength="1" autocomplete="off" />
+          </label>
+          <p class="dialog__status" id="form-status" role="status"></p>
+          <div class="dialog__actions">
+            <button class="dialog__button" type="submit">Save</button>
+            <button class="dialog__button dialog__button--ghost" type="button" id="close-dialog">
+              Close
+            </button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <script src="custom.js"></script>
+  </body>
+</html>
